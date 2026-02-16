@@ -1,0 +1,87 @@
+<div class="container mt-5">
+    {{ form_start(form, {'attr': {'class': 'form-container'}}) }}
+    <div class="form-group">
+        {{ form_widget(form, {'attr': {'class': 'form-control'}}) }}
+    </div>
+    <button class="btn btn-success mt-3">{{ button_label|default('Save') }}</button>
+    {{ form_end(form) }}
+
+    <div class="text-center mt-4">
+        <a href="{{ path('app_categorie_index') }}" class="btn btn-primary">Back to List</a>
+    </div>
+</div>
+
+<style>
+    .container {
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .form-container {
+        background-color: #f8f9fa;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .form-control {
+        font-size: 16px;
+        padding: 10px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+
+    .form-control:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+    }
+
+    .btn-success {
+        width: 100%;
+        font-size: 16px;
+        background-color: #28a745;
+        border-color: #28a745;
+        color: white;
+        padding: 10px;
+    }
+
+    .btn-success:hover {
+        background-color: #218838;
+        border-color: #1e7e34;
+    }
+
+    .text-center {
+        text-align: center;
+    }
+
+    .btn-primary {
+        font-size: 16px;
+        background-color: #007bff;
+        border-color: #007bff;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 5px;
+        text-decoration: none;
+    }
+
+    .btn-primary:hover {
+        background-color: #0056b3;
+        border-color: #004085;
+    }
+
+    .mt-3 {
+        margin-top: 1rem;
+    }
+
+    .mt-4 {
+        margin-top: 1.5rem;
+    }
+
+    .mt-5 {
+        margin-top: 3rem;
+    }
+</style>

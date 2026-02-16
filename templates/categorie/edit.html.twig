@@ -1,0 +1,33 @@
+{% extends 'admin/index.html.twig' %}
+
+{% block body %}
+
+  {% block sidebar %}
+      {{ parent() }}
+  {% endblock %}
+
+  {% block nav %}
+      {{ parent() }}
+  {% endblock %}
+
+
+{% block contentBody %}
+    <div class="container mt-4">
+        <h1 class="text-center mb-4">Edit Categorie</h1>
+
+        <div class="card shadow">
+            <div class="card-body">
+                <h5 class="card-title mb-3"><center>Update Category Details</center></h5>
+
+                <!-- Include Form -->
+                {{ include('categorie/_form.html.twig', {'button_label': 'Update'}) }}
+            </div>
+
+
+        </div>
+    </div>
+{% endblock %}
+    {% block footer %}
+        {{ parent() }}
+    {% endblock %}
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends 'admin/index.html.twig' %}
+
+
+{% block body %}
+
+  {% block sidebar %}
+    {{ parent() }}
+  {% endblock %}
+
+  {% block nav %}
+    {{ parent() }}
+    {% endblock %}
+
+
+  {% block contentBody %}
+
+    <div class="container mt-4">
+      <h2 class="mb-4 text-center">Event List</h2>
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+          <thead class="bg-primary text-white text-center">
+          <tr>
+            <th>Date Start</th>
+            <th>Date End</th>
+            <th>Location</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th colspan="2">Actions</th>
+          </tr>
+          </thead>
+          <tbody>
+          {% for e in listeE %}
+            <tr>
+              <td>{{ e.dateD | date('d-m-Y') }}</td>
+              <td>{{ e.dateF | date('d-m-Y') }}</td>
+              <td>{{ e.lieu }}</td>
+              <td>{{ e.nom }}</td>
+              <td>{{ e.categorie.nom }}</td>
+              <td class="text-center">
+                <a href="{{ path('event_update', {'id': e.id}) }}" class="btn btn-sm btn-warning">Update</a>
+              </td>
+              <td class="text-center">
+                <a href="{{ path('event_delete', {'id': e.id}) }}" class="btn btn-sm btn-danger">Delete</a>
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  {% endblock %}
+  {% block footer %}
+    {{ parent() }}
+  {% endblock %}
+
+{% endblock %}
+

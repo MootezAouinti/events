@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>search Event</title>
+</head>
+<body>
+<form method="post">
+    Nom : <input type="text" name="eventName">
+    <input type="submit">
+</form>
+
+    {% if listeE is empty %}
+    la liste est vide
+    {% else %}
+        <table>
+            <tr>
+                <td>id</td>
+                <td>nom</td>
+                <td>lieu</td>
+            </tr>
+
+            {% for e in listeE %}
+            <tr>
+                <td>{{ e.id }}</td>
+                <td>{{ e.nom }}</td>
+                <td>{{ e.lieu }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% endif %}
+</body>
+</html>

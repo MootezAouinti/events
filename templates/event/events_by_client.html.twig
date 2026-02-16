@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h1>Events for Client</h1>
+
+    {% if events is empty %}
+        <p>No events found for this client.</p>
+    {% else %}
+        <ul>
+            {% for event in events %}
+                <li>
+                    {{ event.nom }} - {{ event.dateD|date('Y-m-d') }} to {{ event.dateF|date('Y-m-d') }} at {{ event.lieu }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+{% endblock %}

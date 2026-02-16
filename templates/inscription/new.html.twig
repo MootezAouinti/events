@@ -1,0 +1,36 @@
+{% extends 'admin/index.html.twig' %}
+
+{% block body %}
+
+  {% block sidebar %}
+      {{ parent() }}
+  {% endblock %}
+
+  {% block nav %}
+      {{ parent() }}
+  {% endblock %}
+
+
+
+
+
+{% block contentBody %}
+    <div class="container mt-5">
+        <h1 class="mb-4 text-center text-primary">Create New Inscription</h1>
+
+        <div class="card shadow-sm border-light">
+            <div class="card-body">
+                <!-- Include Form -->
+                {{ include('inscription/_form.html.twig') }}
+            </div>
+        </div>
+
+        <div class="text-center mt-3">
+            <a href="{{ path('app_inscription_index') }}" class="btn btn-secondary btn-sm">Back to List</a>
+        </div>
+    </div>
+{% endblock %}
+    {% block footer %}
+        {{ parent() }}
+    {% endblock %}
+{% endblock %}

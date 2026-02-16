@@ -1,0 +1,54 @@
+{% extends 'admin/index.html.twig' %}
+
+{% block body %}
+
+  {% block sidebar %}
+      {{ parent() }}
+  {% endblock %}
+
+  {% block nav %}
+      {{ parent() }}
+  {% endblock %}
+
+
+
+
+
+{% block contentBody %}
+    <div class="container mt-5">
+        <h1 class="mb-4 text-center">Inscription Details</h1>
+
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Inscription Information</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-bordered">
+                    <tbody>
+                    <tr>
+                        <th class="bg-light" style="width: 30%;">Id</th>
+                        <td>{{ inscription.id }}</td>
+                    </tr>
+                    <tr>
+                        <th class="bg-light">DateI</th>
+                        <td>{{ inscription.dateI ? inscription.dateI|date('Y-m-d') : '' }}</td>
+                    </tr>
+                    <tr>
+                        <th class="bg-light">EtatI</th>
+                        <td>{{ inscription.etatI ? inscription.etatI|date('Y-m-d') : '' }}</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="card-footer text-center">
+                <a href="{{ path('app_inscription_index') }}" class="btn btn-secondary btn-sm">Back to List</a>
+                <a href="{{ path('app_inscription_edit', {'id': inscription.id}) }}" class="btn btn-warning btn-sm">Edit</a>
+                {{ include('inscription/_delete_form.html.twig', { 'button_class': 'btn btn-danger btn-sm' }) }}
+            </div>
+        </div>
+    </div>
+{% endblock %}
+    {% block footer %}
+        {{ parent() }}
+    {% endblock %}
+{% endblock %}

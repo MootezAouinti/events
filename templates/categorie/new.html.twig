@@ -1,0 +1,26 @@
+{% extends 'admin/index.html.twig' %}
+
+{% block body %}
+
+  {% block sidebar %}
+      {{ parent() }}
+  {% endblock %}
+
+  {% block nav %}
+      {{ parent() }}
+  {% endblock %}
+
+
+
+
+{% block contentBody %}
+    <h1><center>Create new Categorie</center></h1>
+
+    {{ include('categorie/_form.html.twig') }}
+
+
+{% endblock %}
+    {% block footer %}
+        {{ parent() }}
+    {% endblock %}
+{% endblock %}
